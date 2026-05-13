@@ -1,84 +1,72 @@
-# Building the Sovereign Edge
+# We make cloud-native software work in denied environments.
 
-**Mulga** is an Australian–American defense technology startup creating a new class of tactical cloud infrastructure.
+Mulga is a US defense technology company building sovereign cloud infrastructure for places the public cloud can't reach.
 
-We design and build **AI-powered, sovereign systems** that bring hyperscale performance and resilience to the battlefield — even when cut off from centralized networks.
+Our flagship platform is **[Spinifex](https://github.com/mulgadc/spinifex)**: an open-source, AWS-compatible platform for secure edge deployments. It runs EC2, VPC, S3, and EBS-compatible services on bare metal, with full local control.
 
-Our flagship platform, [Mulga OS](http://github.com/mulgadc/hive), fuses compute, storage, and secure networking into a self-healing tactical cloud for contested environments.  
-Developed and engineered across Australia and the United States, it delivers mission-assured communications, distributed AI, and post-quantum security at the edge.
+---
+
+## Spinifex: cloud-native software, no cloud required
+
+[Spinifex](https://github.com/mulgadc/spinifex) replicates a hyperscale cloud environment on your own compute infrastructure, so cloud-native applications and AI workloads can operate anywhere, independent of centralised cloud providers.
+
+It's built for environments where running in the cloud isn't an option: edge sites, private data-centres, low-connectivity sites, and highly contested environments.
+
+- **AWS-compatible APIs.** Use the AWS CLI, SDKs, and Terraform you already know. No rewrites.
+- **Zero cloud dependency.** Runs entirely on your hardware. No phone-home, no external control plane.
+- **Bare-metal performance.** QEMU-based compute with direct hardware access.
+- **Edge-first architecture.** Built for disconnected, contested, and resource-constrained sites from day one.
+- **Open source.** AGPL-3.0, with a commercial license available.
+
+Spinifex v1 is publicly available. Get started at [github.com/mulgadc/spinifex](https://github.com/mulgadc/spinifex) or [mulgadc.com/spinifex](https://mulgadc.com/spinifex).
+
+---
+
+## The platform
+
+Three services, one stack.
+
+### [Spinifex](https://github.com/mulgadc/spinifex) (Compute)
+EC2-compatible VM orchestration built on QEMU. Launch instances with the AWS CLI, SDKs, or Terraform. Cloud-init metadata, instance types, and full lifecycle management.
+
+### [Viperblock](https://github.com/mulgadc/viperblock) (Block storage)
+EBS-compatible block storage with WAL backing, replication, snapshots, NVMe caching, and in-memory read/write optimisation. Attach volumes via NBD or virtio-blk.
+
+### [Predastore](https://github.com/mulgadc/predastore) (Object storage)
+S3-compatible object storage with Signature V4 auth, multipart uploads, and Reed-Solomon erasure coding for fault tolerance across nodes.
 
 ---
 
 ## Who we are
 
-Mulga is a binational defense innovator advancing **sovereign capability for Australia, the United States, and our allies**.
+Mulga is a US defense company advancing sovereign capability for the United States and our allies.
 
-We are a team of engineers and technologists building infrastructure that endures — systems designed to survive interference, disconnection, and uncertainty.
+Our team has deep experience in distributed systems, virtualization, networking, and storage. We work with partners across government, defense, and industry on interoperability, security, and long-term sustainment.
 
-Operating between Sydney and the US, our team combines expertise in distributed systems, networking, and embedded AI.
-
-We collaborate with trusted partners across government, defence, and industry to ensure interoperability, security, and long-term sustainment.
-
-At Mulga, sovereignty and alliance go hand in hand — **technology built at home, designed to work with those who stand beside us**.
-
-[Meet the team ›](https://www.linkedin.com/company/mulga-defense-corporation/)
-
----
-
-## What we build
-
-### 🛰 **Mulga OS — The Tactical Edge Cloud**
-
-[Mulga OS](http://github.com/mulgadc/hive) is a sovereign operating system that delivers complete cloud capability at the tactical edge — compute, block and object storage, and secure networking in one integrated stack.
-
-Built around **Data Processing Units (DPUs)**, Mulga OS offloads encryption, routing, and traffic management from the CPU to dedicated silicon.
-
-This architecture creates a **deterministic, low-latency, and self-healing network fabric** capable of surviving the most hostile conditions.
-
-- **Adaptive Multi-Path Networking** — Dynamic rerouting across fibre, 4G/5G, SATCOM, SDR, or HF radio using Open vSwitch, FRR iBGP/EVPN, and IPsec + MOBIKE.
-- **Quantum-Resilient Security** — ML-KEM-1024 (Kyber) post-quantum encryption integrated directly into DPU crypto engines.
-- **Edge AI and Data Fusion** — Local compute for C4ISR workloads and sensor fusion — acoustic, electromagnetic, and visual — for rapid situational awareness.
-- **AWS-Compatible APIs** — Seamless deployment and management of applications across disconnected and coalition networks.
-
-### 🐝 Hive — Distributed Intelligence at the Edge
-
-The **Hive** platform integrates Mulga OS into ruggedised hardware — from **Hive Sentry Towers** to **man-portable edge kits** — bringing mesh networking, edge AI, and sensor integration to the field.  
-Hive creates a **cohesive intelligence network**, enabling autonomous coordination, threat detection, and decision-making under fire.
+[Meet the team](https://www.linkedin.com/company/mulga-defense-corporation/)
 
 ---
 
 ## Why it matters
 
-Modern defence requires more than power — it demands persistence. When satellites jam, networks fail, or clouds go dark, forces still need to think, communicate, and act.
+Modern defense and critical industries need more than cloud. They need persistence. When satellites jam, networks fail, or cloud regions go dark, operators still need to compute, store, and decide.
 
-Mulga ensures that capability endures.
+That's what Mulga is for. Sovereign software, AWS-compatible tooling, and a resilient edge architecture that doesn't depend on a single link home.
 
-By combining **sovereign manufacturing**, **AI-driven autonomy**, and **secure, adaptive networking**, we provide the foundation for **trusted, mission-ready infrastructure** that never depends on a single link.
-
-[Learn more ›](https://mulgadc.com/)
+[Learn more](https://mulgadc.com/)
 
 ---
 
-## Made in Australia and the United States
+## Get started
 
-Mulga’s technology is **jointly developed and assembled in Australia and the US**, with software engineering, hardware integration, and manufacturing performed across trusted facilities in both nations.
+- Try Spinifex: [github.com/mulgadc/spinifex](https://github.com/mulgadc/spinifex)
+- Docs: [docs.mulgadc.com](https://docs.mulgadc.com)
+- Website: [mulgadc.com](https://mulgadc.com)
+- LinkedIn: [Mulga Defense Corporation](https://www.linkedin.com/company/mulga-defense-corporation/)
 
-Our supply chain strategy strengthens allied resilience and ensures interoperability while maintaining strict sovereignty over critical systems and IP.
-
-This binational approach enables **rapid development, secure sustainment, and scalable manufacturing**, aligned with the strategic goals of Australia, the United States, and our partners.
-
----
-
-## Join us
-
-We’re building the future of defense infrastructure — and we’re just getting started.  
-At Mulga, you’ll design and deploy technology that operates where others can’t: on the ground, in the field, and at the edge of the network.
-
-If you want to work on systems that truly matter, join a mission that combines engineering excellence with national purpose.
-
-🌐 [LinkedIn ›](https://www.linkedin.com/company/mulga-defense-corporation/)
+If you want to work on this, [join us](https://mulgadc.com/join).
 
 ---
 
-**Mulga Defense Corporation**  
-_Software development and engineering performed in Australia and the United States._
+**Mulga Defense Corporation**
+A US company headquartered in the United States, with engineering offices in Australia.
